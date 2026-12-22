@@ -1,0 +1,1 @@
+const cache='ym-v1';const assets=['./','index.html','manifest.json','icon.png','home0.jpg','home1.jpg','home2.jpg','home3.jpg'];self.addEventListener('install',e=>e.waitUntil(caches.open(cache).then(c=>c.addAll(assets))));self.addEventListener('fetch',e=>{if(e.request.method==='GET')e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))});
